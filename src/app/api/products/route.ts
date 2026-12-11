@@ -1,10 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { INITIAL_PRODUCTS } from "@/data/catalog";
+import { getDb } from "@/lib/mongodb";
 import { filterAndSortProducts } from "@/lib/priceEngine";
 import type { GroceryProduct, PlatformId, SortOption } from "@/types/product";
 
-// In-memory store for simulated live scraper refreshes during runtime
+// In-memory fallback store when MONGODB_URI is not configured
 let liveCatalog: GroceryProduct[] = structuredClone(INITIAL_PRODUCTS);
 
 const QuerySchema = z.object({
@@ -16,6 +17,25 @@ const QuerySchema = z.object({
     .optional(),
   inStock: z.enum(["true", "false"]).optional(),
 });
+
+async function loadCatalog(): Promise<{ items: GroceryProduct[]; persistence: "mongodb" | "memory" }> {
+  try {
+    const db = await getDb();
+    if (!db) {
+      return { items: liveCatalog, persistence: "memory" };
+    }
+
+    const col = db.collection<GroceryProduct>("products");
+    const count = await col.countDocuments();
+    if (count === 0) {
+      await col.insertMany(structuredClone(INITIAL_PRODUCTS));
+    }
+    const docs = await col.find({}, { projection: { _id: 0 } }).toArray();
+    return { items: docs, persistence: "mongodb" };
+  } catch {
+    return { items: liveCatalog, persistence: "memory" };
+  }
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -29,8 +49,9 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    const { items, persistence } = await loadCatalog();
     const { q, category, platform, sort, inStock } = parsed.data;
-    const products = filterAndSortProducts(liveCatalog, {
+    const products = filterAndSortProducts(items, {
       query: q,
       category,
       platformId: (platform as PlatformId | "all") ?? "all",
@@ -40,6 +61,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({
       count: products.length,
+      persistence,
       syncedAt: new Date().toISOString(),
       products,
     });
@@ -54,9 +76,9 @@ export async function GET(request: NextRequest) {
 export async function POST() {
   try {
     const now = new Date().toISOString();
+    const { items, persistence } = await loadCatalog();
 
-    // Simulate incremental quick-commerce price & timestamp refresh from worker queue
-    liveCatalog = liveCatalog.map((product) => ({
+    const updated = items.map((product) => ({
       ...product,
       offers: product.offers.map((offer) => {
         const delta = Math.random() > 0.7 ? (Math.random() > 0.5 ? 1 : -1) : 0;
@@ -72,10 +94,25 @@ export async function POST() {
       }),
     }));
 
+    if (persistence === "mongodb") {
+      const db = await getDb();
+      if (db) {
+        const col = db.collection<GroceryProduct>("products");
+        await Promise.all(
+          updated.map((p) =>
+            col.updateOne({ id: p.id }, { $set: { offers: p.offers } }, { upsert: true })
+          )
+        );
+      }
+    } else {
+      liveCatalog = updated;
+    }
+
     return NextResponse.json({
       status: "refreshed",
+      persistence,
       syncedAt: now,
-      products: liveCatalog,
+      products: updated,
     });
   } catch {
     return NextResponse.json(
