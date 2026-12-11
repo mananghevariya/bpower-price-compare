@@ -1,0 +1,182 @@
+import type { GroceryProduct, PlatformId, PlatformMeta } from "@/types/product";
+
+export const PLATFORMS: Record<PlatformId, PlatformMeta> = {
+  blinkit: {
+    id: "blinkit",
+    name: "Blinkit",
+    accentHex: "#F8CB46",
+    badgeClass: "bg-amber-400/15 text-amber-300 border-amber-400/30",
+    deliveryEtaMins: 10,
+    deliveryFee: 15,
+  },
+  zepto: {
+    id: "zepto",
+    name: "Zepto",
+    accentHex: "#A855F7",
+    badgeClass: "bg-purple-500/15 text-purple-300 border-purple-400/30",
+    deliveryEtaMins: 11,
+    deliveryFee: 15,
+  },
+  instamart: {
+    id: "instamart",
+    name: "Swiggy Instamart",
+    accentHex: "#FB923C",
+    badgeClass: "bg-orange-500/15 text-orange-300 border-orange-400/30",
+    deliveryEtaMins: 14,
+    deliveryFee: 20,
+  },
+};
+
+export const CATEGORIES = [
+  "All",
+  "Dairy & Bakery",
+  "Staples & Grains",
+  "Cooking Oil & Ghee",
+  "Snacks & Instant",
+  "Beverages",
+] as const;
+
+const nowIso = "2026-12-11T10:15:00+05:30";
+
+export const INITIAL_PRODUCTS: GroceryProduct[] = [
+  {
+    id: "prod-amul-milk",
+    sku: "DAIRY-AMUL-500",
+    name: "Amul Taaza Toned Milk 500ml",
+    brand: "Amul",
+    category: "Dairy & Bakery",
+    unit: "500 ml",
+    emoji: "🥛",
+    offers: [
+      { platformId: "blinkit", price: 34, mrp: 35, discountPercent: 3, inStock: true, deliveryEtaMins: 10, lastUpdated: nowIso },
+      { platformId: "zepto", price: 32, mrp: 35, discountPercent: 9, inStock: true, deliveryEtaMins: 11, lastUpdated: nowIso },
+      { platformId: "instamart", price: 34, mrp: 35, discountPercent: 3, inStock: true, deliveryEtaMins: 14, lastUpdated: nowIso },
+    ],
+  },
+  {
+    id: "prod-tata-salt",
+    sku: "STAPLE-TATA-1KG",
+    name: "Tata Salt Iodized 1kg",
+    brand: "Tata",
+    category: "Staples & Grains",
+    unit: "1 kg",
+    emoji: "🧂",
+    offers: [
+      { platformId: "blinkit", price: 28, mrp: 30, discountPercent: 7, inStock: true, deliveryEtaMins: 9, lastUpdated: nowIso },
+      { platformId: "zepto", price: 26, mrp: 30, discountPercent: 13, inStock: true, deliveryEtaMins: 11, lastUpdated: nowIso },
+      { platformId: "instamart", price: 28, mrp: 30, discountPercent: 7, inStock: true, deliveryEtaMins: 15, lastUpdated: nowIso },
+    ],
+  },
+  {
+    id: "prod-aashirvaad-atta",
+    sku: "STAPLE-ATTA-5KG",
+    name: "Aashirvaad Shudh Chakki Atta 5kg",
+    brand: "Aashirvaad",
+    category: "Staples & Grains",
+    unit: "5 kg",
+    emoji: "🌾",
+    offers: [
+      { platformId: "blinkit", price: 265, mrp: 295, discountPercent: 10, inStock: true, deliveryEtaMins: 11, lastUpdated: nowIso },
+      { platformId: "zepto", price: 259, mrp: 295, discountPercent: 12, inStock: true, deliveryEtaMins: 12, lastUpdated: nowIso },
+      { platformId: "instamart", price: 268, mrp: 295, discountPercent: 9, inStock: true, deliveryEtaMins: 15, lastUpdated: nowIso },
+    ],
+  },
+  {
+    id: "prod-fortune-oil",
+    sku: "OIL-FORTUNE-1L",
+    name: "Fortune Sunlite Refined Oil 1L",
+    brand: "Fortune",
+    category: "Cooking Oil & Ghee",
+    unit: "1 L",
+    emoji: "🌻",
+    offers: [
+      { platformId: "blinkit", price: 145, mrp: 165, discountPercent: 12, inStock: true, deliveryEtaMins: 10, lastUpdated: nowIso },
+      { platformId: "zepto", price: 149, mrp: 165, discountPercent: 10, inStock: true, deliveryEtaMins: 11, lastUpdated: nowIso },
+      { platformId: "instamart", price: 147, mrp: 165, discountPercent: 11, inStock: true, deliveryEtaMins: 14, lastUpdated: nowIso },
+    ],
+  },
+  {
+    id: "prod-maggi-70g",
+    sku: "SNACK-MAGGI-70G",
+    name: "Maggi 2-Minute Masala Noodles 70g",
+    brand: "Nestle",
+    category: "Snacks & Instant",
+    unit: "70 g",
+    emoji: "🍜",
+    offers: [
+      { platformId: "blinkit", price: 14, mrp: 15, discountPercent: 7, inStock: true, deliveryEtaMins: 9, lastUpdated: nowIso },
+      { platformId: "zepto", price: 15, mrp: 15, discountPercent: 0, inStock: true, deliveryEtaMins: 11, lastUpdated: nowIso },
+      { platformId: "instamart", price: 14, mrp: 15, discountPercent: 7, inStock: false, deliveryEtaMins: 14, lastUpdated: nowIso },
+    ],
+  },
+  {
+    id: "prod-amul-butter",
+    sku: "DAIRY-BUTTER-100",
+    name: "Amul Pasteurised Butter 100g",
+    brand: "Amul",
+    category: "Dairy & Bakery",
+    unit: "100 g",
+    emoji: "🧈",
+    offers: [
+      { platformId: "blinkit", price: 58, mrp: 60, discountPercent: 3, inStock: true, deliveryEtaMins: 10, lastUpdated: nowIso },
+      { platformId: "zepto", price: 56, mrp: 60, discountPercent: 7, inStock: true, deliveryEtaMins: 11, lastUpdated: nowIso },
+      { platformId: "instamart", price: 59, mrp: 60, discountPercent: 2, inStock: true, deliveryEtaMins: 14, lastUpdated: nowIso },
+    ],
+  },
+  {
+    id: "prod-daawat-rice",
+    sku: "STAPLE-RICE-1KG",
+    name: "Daawat Rozana Super Basmati Rice 1kg",
+    brand: "Daawat",
+    category: "Staples & Grains",
+    unit: "1 kg",
+    emoji: "🍚",
+    offers: [
+      { platformId: "blinkit", price: 105, mrp: 125, discountPercent: 16, inStock: true, deliveryEtaMins: 11, lastUpdated: nowIso },
+      { platformId: "zepto", price: 109, mrp: 125, discountPercent: 13, inStock: false, deliveryEtaMins: 12, lastUpdated: nowIso },
+      { platformId: "instamart", price: 102, mrp: 125, discountPercent: 18, inStock: true, deliveryEtaMins: 14, lastUpdated: nowIso },
+    ],
+  },
+  {
+    id: "prod-nescafe-classic",
+    sku: "BEV-NESCAFE-90G",
+    name: "Nescafe Classic Instant Coffee 90g",
+    brand: "Nescafe",
+    category: "Beverages",
+    unit: "90 g",
+    emoji: "☕",
+    offers: [
+      { platformId: "blinkit", price: 335, mrp: 380, discountPercent: 12, inStock: true, deliveryEtaMins: 10, lastUpdated: nowIso },
+      { platformId: "zepto", price: 325, mrp: 380, discountPercent: 14, inStock: true, deliveryEtaMins: 11, lastUpdated: nowIso },
+      { platformId: "instamart", price: 340, mrp: 380, discountPercent: 11, inStock: true, deliveryEtaMins: 15, lastUpdated: nowIso },
+    ],
+  },
+  {
+    id: "prod-red-label",
+    sku: "BEV-REDLABEL-500",
+    name: "Brooke Bond Red Label Tea 500g",
+    brand: "Brooke Bond",
+    category: "Beverages",
+    unit: "500 g",
+    emoji: "🫖",
+    offers: [
+      { platformId: "blinkit", price: 245, mrp: 280, discountPercent: 13, inStock: true, deliveryEtaMins: 10, lastUpdated: nowIso },
+      { platformId: "zepto", price: 252, mrp: 280, discountPercent: 10, inStock: true, deliveryEtaMins: 12, lastUpdated: nowIso },
+      { platformId: "instamart", price: 248, mrp: 280, discountPercent: 11, inStock: true, deliveryEtaMins: 14, lastUpdated: nowIso },
+    ],
+  },
+  {
+    id: "prod-lays-classic",
+    sku: "SNACK-LAYS-50G",
+    name: "Lay's Classic Salted Chips 50g",
+    brand: "Lay's",
+    category: "Snacks & Instant",
+    unit: "50 g",
+    emoji: "🥔",
+    offers: [
+      { platformId: "blinkit", price: 20, mrp: 20, discountPercent: 0, inStock: true, deliveryEtaMins: 9, lastUpdated: nowIso },
+      { platformId: "zepto", price: 18, mrp: 20, discountPercent: 10, inStock: true, deliveryEtaMins: 11, lastUpdated: nowIso },
+      { platformId: "instamart", price: 19, mrp: 20, discountPercent: 5, inStock: true, deliveryEtaMins: 13, lastUpdated: nowIso },
+    ],
+  },
+];

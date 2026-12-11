@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# QuickCart Compare — Quick-Commerce Price Aggregator (Task 1)
 
-## Getting Started
+Real-time price comparison platform for **Blinkit, Zepto, and Swiggy Instamart** built with **Next.js (App Router), TypeScript, Tailwind CSS, Zod, Vitest**, plus a **Python/Playwright data extraction pipeline** and **PostgreSQL schema**.
 
-First, run the development server:
+## Key Features
+- **Real-Time Price Comparison:** Search grocery SKUs, filter by category/platform/stock, sort by price, discount, or delivery ETA.
+- **Lowest Price Highlighting:** Automatically highlights the cheapest *in-stock* offer per product (`LOWEST` badge) and shows MRP, discount %, delivery ETA, and `Last Updated` timestamp.
+- **Smart Basket Compare:** Calculates total cart cost (items + delivery fee) across Blinkit, Zepto, and Swiggy Instamart, plus Smart Split-Cart savings.
+- **REST API (`/api/products`):**
+  - `GET /api/products?q=&category=&platform=&sort=&inStock=` (Zod-validated query parameters)
+  - `POST /api/products` (Simulates worker queue refresh updating prices & timestamps)
+- **Data Extraction & DB Architecture (`scripts/scraper_pipeline.py` & `schema.sql`):** Demonstrates Playwright + BeautifulSoup extraction, exponential backoff, SKU normalization, and normalized PostgreSQL schema.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Project Structure
+```
+src/
+├── app/api/products/route.ts    # REST API with Zod validation
+├── components/PriceCompareApp.tsx
+├── data/catalog.ts              # Sample & extended grocery catalog
+├── lib/priceEngine.ts           # Lowest-offer, filtering, sorting & cart math
+├── tests/priceEngine.test.ts    # Vitest unit tests
+└── types/product.ts
+scripts/scraper_pipeline.py      # Python/Playwright reference pipeline
+schema.sql                       # PostgreSQL relational schema
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Local Setup & Verification
+```bash
+npm install
+npm test        # Runs Vitest unit tests
+npm run build   # Type-checks & builds production bundle
+npm run dev     # Starts local server at http://localhost:3000
+```
