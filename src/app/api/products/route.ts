@@ -98,10 +98,14 @@ export async function POST() {
       const db = await getDb();
       if (db) {
         const col = db.collection<GroceryProduct>("products");
-        await Promise.all(
-          updated.map((p) =>
-            col.updateOne({ id: p.id }, { $set: { offers: p.offers } }, { upsert: true })
-          )
+        await col.bulkWrite(
+          updated.map((p) => ({
+            updateOne: {
+              filter: { id: p.id },
+              update: { $set: { offers: p.offers } },
+              upsert: true,
+            },
+          }))
         );
       }
     } else {

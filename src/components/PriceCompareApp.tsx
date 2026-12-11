@@ -28,6 +28,7 @@ function formatTime(iso: string): string {
     return new Date(iso).toLocaleTimeString("en-IN", {
       hour: "2-digit",
       minute: "2-digit",
+      timeZone: "Asia/Kolkata",
     });
   } catch {
     return "Just now";
@@ -289,17 +290,8 @@ export default function PriceCompareApp() {
                 </div>
               </div>
 
-              {/* LOADING SKELETON OR PRODUCT LIST */}
-              {isSyncing ? (
-                <div className="grid grid-cols-1 gap-4">
-                  {[1, 2, 3].map((idx) => (
-                    <div
-                      key={idx}
-                      className="h-44 animate-pulse rounded-2xl border border-white/10 bg-white/[0.04] p-5"
-                    />
-                  ))}
-                </div>
-              ) : visibleProducts.length === 0 ? (
+              {/* PRODUCT LIST */}
+              {visibleProducts.length === 0 ? (
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-10 text-center">
                   <p className="text-sm font-semibold text-white">No matching grocery items found</p>
                   <p className="mt-1 text-xs text-slate-400">
